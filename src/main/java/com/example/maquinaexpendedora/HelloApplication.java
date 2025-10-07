@@ -12,8 +12,13 @@ public class HelloApplication extends Application {
     public void start(Stage stage) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("hello-view.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 320, 240);
-        stage.setTitle("Hello!");
+        stage.setTitle("Maquina Expendedora Ogi");
         stage.setScene(scene);
         stage.show();
+
+        stage.setMinHeight(600);
+        stage.setMinWidth(600);
+        stage.setMaxHeight(800);
+        stage.setMaxWidth(800);
     }
 }
