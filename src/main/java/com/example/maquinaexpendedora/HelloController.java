@@ -8,6 +8,9 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
 import javax.swing.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.util.logging.Handler;
 
 public class HelloController {
 
@@ -120,11 +123,30 @@ public class HelloController {
         btn9.setOnAction(e -> agregarCredito(0.50));
         btn10.setOnAction(e -> agregarCredito(1));
         btn11.setOnAction(e -> agregarCredito(2));
+
+        // El boton cancelar vuelve todo a su estado original y si te queda resto te lo da y desaparece a los 3 segundos
         btn12.setOnAction(e ->{
-            creditoActual=0;
-            actualizarCredito();
-            tfResultado.setText("");
-            tfProducto.setText("Seleccione un producto");
+
+            if (creditoActual > 0) {
+
+                tfResultado.setText("");
+                tfProducto.setText("Seleccione un producto");
+                tfResto.setText(String.format("Resto: %.2f€", creditoActual));
+
+                creditoActual = 0;
+                actualizarCredito();
+
+                Timer timer = new Timer(3000, (ActionEvent a) -> {
+                    tfResto.setText("");
+                    ((Timer) a.getSource()).stop();
+                });
+
+                //Hace que solo se ejecute una vez
+                timer.setRepeats(false);
+                timer.start();
+            } else {
+                tfProducto.setText("Seleccione un producto");
+            }
         });
         btn13.setOnAction(e ->{
             comprar();
@@ -136,8 +158,10 @@ public class HelloController {
     private void seleccionarProducto(String nombre, double precio) {
         productoSeleccionado = nombre;
         precioSeleccionado = precio;
+        tfCredito.setText(String.format("Crédito: %.2f€", creditoActual));
         tfProducto.setText(nombre + " -> " + precio + "€");
         tfResultado.setText(""); // Limpia mensajes previos
+        tfResto.setText("");
     }
 
     // Metodo agregar credito
@@ -161,14 +185,25 @@ public class HelloController {
 
         if (creditoActual < precioSeleccionado) {
             tfResultado.setText("SALDO INSUFICIENTE");
-        } if (creditoActual > precioSeleccionado) {
+
+            Timer timer = new Timer(3000, (ActionEvent a) -> {
+                tfResultado.setText("");
+                tfProducto.setText("Seleccione un producto");
+                ((Timer) a.getSource()).stop();
+            });
+
+            //Hace que solo se ejecute una vez
+            timer.setRepeats(false);
+            timer.start();
+
+        } else if (creditoActual > 0.01) {
             creditoActual -= precioSeleccionado;
             actualizarCredito();
             tfResultado.setText("Gracias por su compra de " + productoSeleccionado + "!");
             productoSeleccionado = "";
             tfProducto.clear();
-            double resto = precioSeleccionado - creditoActual;
-            tfResto.setText(String.format("Resto: %.2f€", resto));
+            tfCredito.clear();
+            tfResto.setText(String.format("Resto: %.2f€", creditoActual));
         } else {
             creditoActual -= precioSeleccionado;
             actualizarCredito();
