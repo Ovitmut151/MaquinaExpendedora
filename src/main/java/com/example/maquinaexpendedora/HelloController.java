@@ -17,9 +17,35 @@ public class HelloController {
     public Button btn4;
     public Button btn5;
     public Button btn6;
+    public Button btn7;
+    public Button btn8;
+    public Button btn9;
+    public Button btn10;
+    public Button btn11;
+    public Button btn12;
+    public Button btn13;
     @FXML
     private TextField tfProducto;
-    public void initialize(){
+    @FXML
+    private TextField tfCredito;
+    @FXML
+    private TextField tfResultado;
+    @FXML
+    private TextField tfResto;
+
+    private double creditoActual = 0.0;
+    private double precioSeleccionado = 0.0;
+    private String productoSeleccionado = "";
+
+    // Precios de los productos
+    private final double precio1 = 2.30;
+    private final double precio2 = 1.00;
+    private final double precio3 = 2.10;
+    private final double precio4 = 2.30;
+    private final double precio5 = 2.70;
+    private final double precio6 = 7.00;
+
+    public void initialize() {
 
         // Boton1
         Image img1 = new Image(getClass().getResourceAsStream("/images/chocoboms.png"));
@@ -75,14 +101,82 @@ public class HelloController {
         iv6.setFitHeight(120);
         iv6.setFitWidth(120);
 
-        // Uso botones
+        tfCredito.setText(String.format("Crédito: %.2f€", creditoActual));
+        tfProducto.setText("Seleccione un producto");
 
-        btn1.setOnAction(e->tfProducto.setText("Chocoboms -> 2,30€"));
-        btn2.setOnAction(e->tfProducto.setText("Agua -> 1€"));
-        btn3.setOnAction(e->tfProducto.setText("Monster -> 2,10€"));
-        btn4.setOnAction(e->tfProducto.setText("Aquarius -> 2,30€"));
-        btn5.setOnAction(e->tfProducto.setText("Kit Kat -> 2,70€"));
-        btn6.setOnAction(e->tfProducto.setText("Peluquin -> 7€"));
+        // Uso botones productos
 
-}
+        btn1.setOnAction(e -> seleccionarProducto("Chocoboms", precio1));
+        btn2.setOnAction(e -> seleccionarProducto("Agua", precio2));
+        btn3.setOnAction(e -> seleccionarProducto("Monster", precio3));
+        btn4.setOnAction(e -> seleccionarProducto("Aquarius", precio4));
+        btn5.setOnAction(e -> seleccionarProducto("Kit Kat", precio5));
+        btn6.setOnAction(e -> seleccionarProducto("Peluquin", precio6));
+
+        // Uso botones credito
+
+        btn7.setOnAction(e -> agregarCredito(0.10));
+        btn8.setOnAction(e -> agregarCredito(0.20));
+        btn9.setOnAction(e -> agregarCredito(0.50));
+        btn10.setOnAction(e -> agregarCredito(1));
+        btn11.setOnAction(e -> agregarCredito(2));
+        btn12.setOnAction(e ->{
+            creditoActual=0;
+            actualizarCredito();
+            tfResultado.setText("");
+            tfProducto.setText("Seleccione un producto");
+        });
+        btn13.setOnAction(e ->{
+            comprar();
+        });
+
+    }
+
+    // Seleccionar producto
+    private void seleccionarProducto(String nombre, double precio) {
+        productoSeleccionado = nombre;
+        precioSeleccionado = precio;
+        tfProducto.setText(nombre + " -> " + precio + "€");
+        tfResultado.setText(""); // Limpia mensajes previos
+    }
+
+    // Metodo agregar credito
+    private void agregarCredito (double cantidad){
+        creditoActual=creditoActual+cantidad;
+        actualizarCredito();
+    }
+
+    // Metodo actualizar credito
+    private void actualizarCredito(){
+        tfCredito.setText(String.format("Crédito: %.2f€", creditoActual));
+    }
+
+    // Metodo comprar producto
+
+    private void comprar() {
+        if (productoSeleccionado.isEmpty()) {
+            tfResultado.setText("Seleccione un producto primero");
+            return;
+        }
+
+        if (creditoActual < precioSeleccionado) {
+            tfResultado.setText("SALDO INSUFICIENTE");
+        } if (creditoActual > precioSeleccionado) {
+            creditoActual -= precioSeleccionado;
+            actualizarCredito();
+            tfResultado.setText("Gracias por su compra de " + productoSeleccionado + "!");
+            productoSeleccionado = "";
+            tfProducto.clear();
+            double resto = precioSeleccionado - creditoActual;
+            tfResto.setText(String.format("Resto: %.2f€", resto));
+        } else {
+            creditoActual -= precioSeleccionado;
+            actualizarCredito();
+            tfResultado.setText("Gracias por su compra de " + productoSeleccionado + "!");
+            productoSeleccionado = "";
+            tfProducto.clear();
+            tfResto.setText("Sin Resto");
+        }
+    }
+
 }
