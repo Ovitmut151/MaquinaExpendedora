@@ -124,7 +124,7 @@ public class HelloController {
         btn10.setOnAction(e -> agregarCredito(1));
         btn11.setOnAction(e -> agregarCredito(2));
 
-        // El boton cancelar vuelve todo a su estado original y si te queda resto te lo da y desaparece a los 3 segundos
+        // El boton cancelar vuelve ttodo a su estado original y si te queda resto te lo da y desaparece a los 3 segundos
         btn12.setOnAction(e ->{
 
             if (creditoActual > 0) {
@@ -199,11 +199,26 @@ public class HelloController {
         } else if (creditoActual > 0.01) {
             creditoActual -= precioSeleccionado;
             actualizarCredito();
-            tfResultado.setText("Gracias por su compra de " + productoSeleccionado + "!");
+
+            tfResultado.setText("¡No olvide recogerlo!");
             productoSeleccionado = "";
             tfProducto.clear();
             tfCredito.clear();
             tfResto.setText(String.format("Resto: %.2f€", creditoActual));
+
+            Timer timer = new Timer(3000, (ActionEvent a) -> {
+                tfResultado.setText("");
+                productoSeleccionado = "";
+                tfResto.setText("");
+                ((Timer) a.getSource()).stop();
+            });
+
+            //Hace que solo se ejecute una vez
+            timer.setRepeats(false);
+            timer.start();
+
+            creditoActual=0;
+            actualizarCredito();
         } else {
             creditoActual -= precioSeleccionado;
             actualizarCredito();
