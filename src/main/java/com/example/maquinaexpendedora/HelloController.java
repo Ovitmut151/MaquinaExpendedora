@@ -1,9 +1,13 @@
 package com.example.maquinaexpendedora;
 
+import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ContentDisplay;
+import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+
+import javax.swing.*;
 
 public class HelloController {
 
@@ -13,6 +17,8 @@ public class HelloController {
     public Button btn4;
     public Button btn5;
     public Button btn6;
+    @FXML
+    private TextField tfProducto;
     public void initialize(){
 
         // Boton1
@@ -68,6 +74,15 @@ public class HelloController {
         iv6.setPreserveRatio(false);
         iv6.setFitHeight(120);
         iv6.setFitWidth(120);
+
+        // Uso botones
+
+        btn1.setOnAction(e->tfProducto.setText("Chocoboms -> 2,30€"));
+        btn2.setOnAction(e->tfProducto.setText("Agua -> 1€"));
+        btn3.setOnAction(e->tfProducto.setText("Monster -> 2,10€"));
+        btn4.setOnAction(e->tfProducto.setText("Aquarius -> 2,30€"));
+        btn5.setOnAction(e->tfProducto.setText("Kit Kat -> 2,70€"));
+        btn6.setOnAction(e->tfProducto.setText("Peluquin -> 7€"));
 
 }
 }
