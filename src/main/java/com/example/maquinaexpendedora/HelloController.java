@@ -10,7 +10,7 @@ import javafx.scene.image.ImageView;
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.logging.Handler;
+
 
 public class HelloController {
 
@@ -39,6 +39,7 @@ public class HelloController {
     private double creditoActual = 0.0;
     private double precioSeleccionado = 0.0;
     private String productoSeleccionado = "";
+    private int cantidadProductos= 0;
 
     // Precios de los productos
     private final double precio1 = 2.30;
@@ -47,6 +48,14 @@ public class HelloController {
     private final double precio4 = 2.30;
     private final double precio5 = 2.70;
     private final double precio6 = 7.00;
+
+    // Cantidad de los productos
+    private int cantidad1= 1;
+    private int cantidad2= 5;
+    private int cantidad3= 10;
+    private int cantidad4= 20;
+    private int cantidad5= 13;
+    private int cantidad6= 2;
 
     public void initialize() {
 
@@ -107,24 +116,21 @@ public class HelloController {
         tfCredito.setText(String.format("Crédito: %.2f€", creditoActual));
         tfProducto.setText("Seleccione un producto");
 
-        // Uso botones productos
+        // Uso botones productos con set on
+        btn1.setOnAction(e -> seleccionarProducto("Chocoboms", precio1 , cantidad1));
+        btn2.setOnAction(e -> seleccionarProducto("Agua", precio2, cantidad2));
+        btn3.setOnAction(e -> seleccionarProducto("Monster", precio3,  cantidad3));
+        btn4.setOnAction(e -> seleccionarProducto("Aquarius", precio4, cantidad4));
+        btn5.setOnAction(e -> seleccionarProducto("Kit Kat", precio5,  cantidad5));
+        btn6.setOnAction(e -> seleccionarProducto("Peluquin", precio6,  cantidad6));
 
-        btn1.setOnAction(e -> seleccionarProducto("Chocoboms", precio1));
-        btn2.setOnAction(e -> seleccionarProducto("Agua", precio2));
-        btn3.setOnAction(e -> seleccionarProducto("Monster", precio3));
-        btn4.setOnAction(e -> seleccionarProducto("Aquarius", precio4));
-        btn5.setOnAction(e -> seleccionarProducto("Kit Kat", precio5));
-        btn6.setOnAction(e -> seleccionarProducto("Peluquin", precio6));
+        btn7.setOnAction(this::EventoConFiltro);
+        btn8.setOnAction(this::EventoConFiltro);
+        btn9.setOnAction(this::EventoConFiltro);
+        btn10.setOnAction(this::EventoConFiltro);
+        btn11.setOnAction(this::EventoConFiltro);
 
-        // Uso botones credito
-
-        btn7.setOnAction(e -> agregarCredito(0.10));
-        btn8.setOnAction(e -> agregarCredito(0.20));
-        btn9.setOnAction(e -> agregarCredito(0.50));
-        btn10.setOnAction(e -> agregarCredito(1));
-        btn11.setOnAction(e -> agregarCredito(2));
-
-        // El boton cancelar vuelve ttodo a su estado original y si te queda resto te lo da y desaparece a los 3 segundos
+        // El boton cancelar
         btn12.setOnAction(e ->{
 
             if (creditoActual > 0) {
@@ -132,20 +138,34 @@ public class HelloController {
                 tfResultado.setText("");
                 tfProducto.setText("Seleccione un producto");
                 tfResto.setText(String.format("Resto: %.2f€", creditoActual));
-
+                tfResultado.setText("OPERACIÓN CANCELADA");
                 creditoActual = 0;
                 actualizarCredito();
 
                 Timer timer = new Timer(3000, (ActionEvent a) -> {
                     tfResto.setText("");
+                    tfResultado.setText("");
                     ((Timer) a.getSource()).stop();
                 });
 
                 //Hace que solo se ejecute una vez
                 timer.setRepeats(false);
                 timer.start();
-            } else {
+            } else if (productoSeleccionado.isEmpty()){
+
+                tfResultado.setText("");
+
+            }else {
                 tfProducto.setText("Seleccione un producto");
+                tfResultado.setText("OPERACIÓN CANCELADA");
+
+                Timer timer = new Timer(3000, (ActionEvent a) -> {
+                    tfResultado.setText("");
+                    ((Timer) a.getSource()).stop();
+                });
+
+                timer.setRepeats(false);
+                timer.start();
             }
         });
         btn13.setOnAction(e ->{
@@ -155,12 +175,14 @@ public class HelloController {
     }
 
     // Seleccionar producto
-    private void seleccionarProducto(String nombre, double precio) {
+    private void seleccionarProducto(String nombre, double precio, int cantidad) {
         productoSeleccionado = nombre;
         precioSeleccionado = precio;
+        cantidadProductos= cantidad;
+
         tfCredito.setText(String.format("Crédito: %.2f€", creditoActual));
         tfProducto.setText(nombre + " -> " + precio + "€");
-        tfResultado.setText(""); // Limpia mensajes previos
+        tfResultado.setText("");
         tfResto.setText("");
     }
 
@@ -176,10 +198,24 @@ public class HelloController {
     }
 
     // Metodo comprar producto
-
     private void comprar() {
         if (productoSeleccionado.isEmpty()) {
             tfResultado.setText("Seleccione un producto primero");
+            return;
+        }
+
+        if (cantidadProductos <= 0) {
+            tfResultado.setText("AGOTADO");
+
+            // Temporizador para limpiar el mensaje
+            Timer timer = new Timer(3000, (ActionEvent a) -> {
+                tfResultado.setText("");
+                tfProducto.setText("Seleccione un producto");
+                tfResultado.setText("");
+                ((Timer) a.getSource()).stop();
+            });
+            timer.setRepeats(false);
+            timer.start();
             return;
         }
 
@@ -192,41 +228,85 @@ public class HelloController {
                 ((Timer) a.getSource()).stop();
             });
 
-            //Hace que solo se ejecute una vez
             timer.setRepeats(false);
             timer.start();
+            return;
 
-        } else if (creditoActual > 0.01) {
-            creditoActual -= precioSeleccionado;
-            actualizarCredito();
+        } else {
 
-            tfResultado.setText("¡No olvide recogerlo!");
+            if (productoSeleccionado.equals("Chocoboms")) {
+                cantidad1--;
+            } else if (productoSeleccionado.equals("Agua")) {
+                cantidad2--;
+            } else if (productoSeleccionado.equals("Monster")) {
+                cantidad3--;
+            } else if (productoSeleccionado.equals("Aquarius")) {
+                cantidad4--;
+            } else if (productoSeleccionado.equals("Kit Kat")) {
+                cantidad5--;
+            } else if (productoSeleccionado.equals("Peluquin")) {
+                cantidad6--;
+            }
+
+            if (productoSeleccionado.equals("Chocoboms")) cantidadProductos = cantidad1;
+            if (productoSeleccionado.equals("Agua")) cantidadProductos = cantidad2;
+            if (productoSeleccionado.equals("Monster")) cantidadProductos = cantidad3;
+            if (productoSeleccionado.equals("Aquarius")) cantidadProductos = cantidad4;
+            if (productoSeleccionado.equals("Kit Kat")) cantidadProductos = cantidad5;
+            if (productoSeleccionado.equals("Peluquin")) cantidadProductos = cantidad6;
+
+            double resto = creditoActual - precioSeleccionado;
+
+            tfResultado.setText("¡No olvide recoger su " + productoSeleccionado + "!");
+
+            // Limpiar y resetear estados
             productoSeleccionado = "";
             tfProducto.clear();
-            tfCredito.clear();
-            tfResto.setText(String.format("Resto: %.2f€", creditoActual));
+            creditoActual = 0.0;
+            actualizarCredito();
+
+            tfResto.setText(String.format("Resto: %.2f€", resto));
 
             Timer timer = new Timer(3000, (ActionEvent a) -> {
                 tfResultado.setText("");
-                productoSeleccionado = "";
                 tfResto.setText("");
+                tfProducto.setText("Seleccione un producto");
                 ((Timer) a.getSource()).stop();
             });
 
-            //Hace que solo se ejecute una vez
             timer.setRepeats(false);
             timer.start();
-
-            creditoActual=0;
-            actualizarCredito();
-        } else {
-            creditoActual -= precioSeleccionado;
-            actualizarCredito();
-            tfResultado.setText("Gracias por su compra de " + productoSeleccionado + "!");
-            productoSeleccionado = "";
-            tfProducto.clear();
-            tfResto.setText("Sin Resto");
         }
     }
 
+    // Botones con evento de filtro
+    private void EventoConFiltro(javafx.event.ActionEvent event) {
+
+        Button clickedButton = (Button) event.getSource();
+        String buttonId = clickedButton.getId();
+
+        double precio = 0.0;
+
+        switch (buttonId) {
+            case "btn7":
+                precio = 0.10;
+                break;
+            case "btn8":
+                precio = 0.20;
+                break;
+            case "btn9":
+                precio = 0.50;
+                break;
+            case "btn10":
+                precio = 1.00;
+                break;
+            case "btn11":
+                precio = 2.00;
+                break;
+            default:
+                return;
+        }
+
+        agregarCredito(precio);
+    }
 }
