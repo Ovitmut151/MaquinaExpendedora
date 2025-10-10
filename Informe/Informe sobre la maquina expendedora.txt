@@ -1,0 +1,27 @@
+1. Lógica del Controlador (HelloController.java) 
+
+Decisiones de Diseño Clave:
+
+Controlador Centralizado: Toda la lógica reside en una única clase. Gestiona la selección de productos, el crédito, las compras y las cancelaciones.
+
+Gestión de Datos Primitiva: Los datos de los productos (precio, stock) se almacenan en variables individuales (ej. precio1, cantidad1).
+
+Manejo de Eventos Directo: Se utilizan expresiones (setOnAction) para asignar acciones a los botones, un único método (EventoConFiltro) gestiona la inserción de todas las monedas identificándolas por su fx:id.
+
+Manejo con Timers: Se emplea un javax.swing.Timer para mostrar mensajes temporales al usuario (ej. "SALDO INSUFICIENTE"). 
+
+2. Diseño Visual y Estilo (CSS) 
+
+La apariencia de la aplicación se gestiona externamente a través de una hoja de estilos CSS, lo que permite modificar el diseño sin tocar el código Java.
+
+Decisiones de Diseño Clave:
+
+Pantalla Retro-Digital: Los TextFields que actúan como pantalla tienen un (Courier New). Esto imita la apariencia de las pantallas de las máquinas expendedoras clásicas.
+
+Interactividad y Feedback Visual:
+
+Efectos Hover y Pressed: Los botones cambian de color al pasar el cursor por encima (:hover) y simulan ser presionados (:pressed) escalando su tamaño. Esto proporciona una respuesta visual clara al usuario.
+
+Estilos por ID: Se utilizan selectores de ID (#btn13, #btn12) para dar colores distintivos a los botones de Comprar (verde) y Cancelar (rojo), mejorando la usabilidad y la rápida identificación de las acciones principales.
+
+Consistencia Visual: Se aplican bordes redondeados (-fx-border-radius) y una tipografía consistente (Arial) en toda la aplicación para lograr una apariencia unificada y profesional.

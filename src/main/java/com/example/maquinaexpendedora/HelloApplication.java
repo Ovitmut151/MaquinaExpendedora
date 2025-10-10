@@ -16,8 +16,8 @@ public class HelloApplication extends Application {
         stage.setScene(scene);
         stage.show();
 
-        stage.setMinHeight(600);
-        stage.setMinWidth(600);
+        stage.setMinHeight(620);
+        stage.setMinWidth(620);
         stage.setMaxHeight(800);
         stage.setMaxWidth(800);
     }

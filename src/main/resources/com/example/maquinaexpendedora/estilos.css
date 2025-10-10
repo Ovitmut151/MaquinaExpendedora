@@ -4,9 +4,6 @@
 }
 
 .grid-pane {
-    -fx-padding: 20px;
-    -fx-hgap: 15px;
-    -fx-vgap: 15px;
     -fx-background-color: #ffffff;
     -fx-border-color: #d1d9e6;
     -fx-border-width: 1px;
@@ -33,9 +30,18 @@
     -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 8, 0.0, 0, 2);
 }
 
+#btn1:focused, #btn2:focused, #btn3:focused, #btn4:focused, #btn5:focused, #btn6:focused,
+#btn7:focused, #btn8:focused, #btn9:focused, #btn10:focused, #btn11:focused,
+#btn12:focused,
+#btn13:focused {
+    -fx-background-color: #e6f3ff;
+    -fx-border-color: #b3d9ff;
+    -fx-effect: dropshadow(gaussian, rgba(0, 92, 153, 0.2), 8, 0, 0, 2);
+}
+
+
 #btn1, #btn2, #btn3, #btn4, #btn5, #btn6 {
     -fx-background-color: #ffffff;
-    -fx-font-size: 14px;
 }
 
 #btn7, #btn8, #btn9, #btn10, #btn11 {
@@ -54,7 +60,6 @@
 #btn13 {
     -fx-background-color: #90ee90;
     -fx-text-fill: #27ae60;
-    -fx-font-size: 16px;
 }
 #btn13:hover {
     -fx-background-color: #b3ffb3;
@@ -68,28 +73,25 @@
     -fx-font-weight: bold;
     -fx-background-radius: 5px;
     -fx-border-radius: 5px;
-    -fx-padding: 8px;
+
     -fx-effect: innershadow(gaussian, rgba(0, 0, 0, 0.1), 5, 0.0, 1, 1);
 }
 
 #tfResultado {
-    -fx-font-size: 24px;
     -fx-text-fill: #2c3e50;
     -fx-alignment: center;
 }
 
 #tfCredito {
     -fx-text-fill: #27ae60;
-    -fx-font-size: 14px;
 }
 
 #tfResto {
     -fx-text-fill: #8e44ad;
-    -fx-font-size: 18px;
+    -fx-alignment: center;
 }
 
 #welcomeText {
     -fx-text-fill: #7f8c9a;
-    -fx-font-size: 16px;
     -fx-alignment: center;
 }
